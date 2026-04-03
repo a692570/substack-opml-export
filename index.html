@@ -88,10 +88,68 @@
       border-color: #b34108;
     }
 
+    .install-steps {
+      text-align: left;
+      margin-bottom: 1.25rem;
+    }
+
+    .install-step {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.875rem;
+      color: #444;
+      line-height: 1.5;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-num {
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 1.3rem;
+      height: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .drag-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      background: #eeecea;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .mock-bar {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #d0cfc9;
+      border-radius: 4px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      color: #888;
+      text-align: center;
+    }
+
+    .arrow-down {
+      font-size: 0.75rem;
+      color: #aaa;
+    }
+
     .drag-hint {
       font-size: 0.78rem;
       color: #888;
       margin-top: 0.75rem;
+      line-height: 1.5;
     }
 
     .divider {
@@ -158,11 +216,28 @@
     <p class="step-label">Option 1 — Bookmarklet (easiest)</p>
 
     <div class="bookmarklet-section">
-      <p>Drag the button below to your bookmarks bar. Then go to <strong>substack.com</strong> while logged in and click it. Your OPML file will download automatically.</p>
+      <div class="install-steps">
+        <div class="install-step">
+          <span class="step-num">1</span>
+          <span>Show your bookmarks bar: <code>Cmd+Shift+B</code> (Mac) or <code>Ctrl+Shift+B</code> (Windows)</span>
+        </div>
+        <div class="install-step">
+          <span class="step-num">2</span>
+          <span>Drag the orange button into the bookmarks bar</span>
+        </div>
+        <div class="install-step">
+          <span class="step-num">3</span>
+          <span>Go to <strong>substack.com</strong> while logged in, then click the bookmark — your OPML downloads</span>
+        </div>
+      </div>
 
-      <a class="bookmarklet-btn" href="javascript:fetch('%2Fapi%2Fv1%2Fsubscriptions').then(r%3D%3Er.json()).then(d%3D%3E%7Bconst%20feeds%3Dd.publications.map(p%3D%3E%7Bconst%20base%3Dp.custom_domain%3F'https%3A%2F%2F'%2Bp.custom_domain%3A'https%3A%2F%2F'%2Bp.subdomain%2B'.substack.com'%3Breturn%20'%3Coutline%20type%3D%22rss%22%20text%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20title%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20htmlUrl%3D%22'%2Bbase%2B'%22%20xmlUrl%3D%22'%2Bbase%2B'%2Ffeed%22%20%2F%3E'%7D)%3Bconst%20opml%3D'%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Copml%20version%3D%222.0%22%3E%0A%3Cbody%3E%0A%3Coutline%20text%3D%22Substack%22%20title%3D%22Substack%22%3E%0A'%2Bfeeds.join('%0A')%2B'%0A%3C%2Foutline%3E%0A%3C%2Fbody%3E%0A%3C%2Fopml%3E'%3Bconst%20a%3Ddocument.createElement('a')%3Ba.href%3DURL.createObjectURL(new%20Blob(%5Bopml%5D%2C%7Btype%3A'application%2Fxml'%7D))%3Ba.download%3D'substack-subscriptions.opml'%3Bdocument.body.appendChild(a)%3Ba.click()%3Bdocument.body.removeChild(a)%3Bconsole.log('Downloaded%20OPML%20with%20'%2Bd.publications.length%2B'%20subscriptions.')%7D).catch(e%3D%3E%7Bconsole.error('Export%20failed.%20Make%20sure%20you%20are%20logged%20in%20at%20substack.com.'%2Ce)%7D)">Export Substack OPML</a>
+      <div class="drag-area">
+        <div class="mock-bar">📌 Bookmarks bar — drag here</div>
+        <div class="arrow-down">↓ drag up to the bar above</div>
+        <a class="bookmarklet-btn" href="javascript:fetch('%2Fapi%2Fv1%2Fsubscriptions').then(r%3D%3Er.json()).then(d%3D%3E%7Bconst%20feeds%3Dd.publications.map(p%3D%3E%7Bconst%20base%3Dp.custom_domain%3F'https%3A%2F%2F'%2Bp.custom_domain%3A'https%3A%2F%2F'%2Bp.subdomain%2B'.substack.com'%3Breturn%20'%3Coutline%20type%3D%22rss%22%20text%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20title%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20htmlUrl%3D%22'%2Bbase%2B'%22%20xmlUrl%3D%22'%2Bbase%2B'%2Ffeed%22%20%2F%3E'%7D)%3Bconst%20opml%3D'%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Copml%20version%3D%222.0%22%3E%0A%3Cbody%3E%0A%3Coutline%20text%3D%22Substack%22%20title%3D%22Substack%22%3E%0A'%2Bfeeds.join('%0A')%2B'%0A%3C%2Foutline%3E%0A%3C%2Fbody%3E%0A%3C%2Fopml%3E'%3Bconst%20a%3Ddocument.createElement('a')%3Ba.href%3DURL.createObjectURL(new%20Blob(%5Bopml%5D%2C%7Btype%3A'application%2Fxml'%7D))%3Ba.download%3D'substack-subscriptions.opml'%3Bdocument.body.appendChild(a)%3Ba.click()%3Bdocument.body.removeChild(a)%3Bconsole.log('Downloaded%20OPML%20with%20'%2Bd.publications.length%2B'%20subscriptions.')%7D).catch(e%3D%3E%7Bconsole.error('Export%20failed.%20Make%20sure%20you%20are%20logged%20in%20at%20substack.com.'%2Ce)%7D)">Export Substack OPML</a>
+      </div>
 
-      <p class="drag-hint">Drag me to your bookmarks bar</p>
+      <p class="drag-hint">Can't drag? Right-click the button → <em>Copy link address</em> → create a new bookmark and paste the URL.</p>
     </div>
 
     <div class="divider">or use the browser console</div>
