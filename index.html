@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Substack OPML Export</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e0;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .step-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 1.25rem;
+    }
+
+    .bookmarklet-section {
+      background: #f5f4f0;
+      border: 1px solid #e0deda;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .bookmarklet-section p {
+      font-size: 0.875rem;
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .bookmarklet-btn {
+      display: inline-block;
+      background: #ff6719;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      cursor: grab;
+      border: 2px dashed transparent;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .bookmarklet-btn:hover {
+      background: #e55a0e;
+      border-color: #b34108;
+    }
+
+    .drag-hint {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 0.75rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      color: #aaa;
+      font-size: 0.8rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e5e0;
+    }
+
+    .console-section p {
+      font-size: 0.875rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .console-section ol {
+      padding-left: 1.25rem;
+      font-size: 0.875rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    code {
+      background: #f0efeb;
+      border-radius: 4px;
+      padding: 0.1em 0.4em;
+      font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+      font-size: 0.85em;
+      color: #c0392b;
+    }
+
+    .footer {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e5e5e0;
+      font-size: 0.78rem;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: #888;
+    }
+
+    a[href^="javascript"] {
+      /* prevent accidental navigation on click in some browsers */
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Substack OPML Export</h1>
+    <p class="subtitle">Export all your Substack subscriptions as an OPML file, ready to import into any RSS reader.</p>
+
+    <p class="step-label">Option 1 — Bookmarklet (easiest)</p>
+
+    <div class="bookmarklet-section">
+      <p>Drag the button below to your bookmarks bar. Then go to <strong>substack.com</strong> while logged in and click it. Your OPML file will download automatically.</p>
+
+      <a class="bookmarklet-btn" href="javascript:fetch('%2Fapi%2Fv1%2Fsubscriptions').then(r%3D%3Er.json()).then(d%3D%3E%7Bconst%20feeds%3Dd.publications.map(p%3D%3E%7Bconst%20base%3Dp.custom_domain%3F'https%3A%2F%2F'%2Bp.custom_domain%3A'https%3A%2F%2F'%2Bp.subdomain%2B'.substack.com'%3Breturn%20'%3Coutline%20type%3D%22rss%22%20text%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20title%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20htmlUrl%3D%22'%2Bbase%2B'%22%20xmlUrl%3D%22'%2Bbase%2B'%2Ffeed%22%20%2F%3E'%7D)%3Bconst%20opml%3D'%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Copml%20version%3D%222.0%22%3E%0A%3Cbody%3E%0A%3Coutline%20text%3D%22Substack%22%20title%3D%22Substack%22%3E%0A'%2Bfeeds.join('%0A')%2B'%0A%3C%2Foutline%3E%0A%3C%2Fbody%3E%0A%3C%2Fopml%3E'%3Bconst%20a%3Ddocument.createElement('a')%3Ba.href%3DURL.createObjectURL(new%20Blob(%5Bopml%5D%2C%7Btype%3A'application%2Fxml'%7D))%3Ba.download%3D'substack-subscriptions.opml'%3Bdocument.body.appendChild(a)%3Ba.click()%3Bdocument.body.removeChild(a)%3Bconsole.log('Downloaded%20OPML%20with%20'%2Bd.publications.length%2B'%20subscriptions.')%7D).catch(e%3D%3E%7Bconsole.error('Export%20failed.%20Make%20sure%20you%20are%20logged%20in%20at%20substack.com.'%2Ce)%7D)">Export Substack OPML</a>
+
+      <p class="drag-hint">Drag me to your bookmarks bar</p>
+    </div>
+
+    <div class="divider">or use the browser console</div>
+
+    <div class="console-section">
+      <p class="step-label">Option 2 — Browser console</p>
+      <ol>
+        <li>Go to <strong>substack.com</strong> and make sure you are logged in.</li>
+        <li>Open the browser console: <code>Cmd+Option+J</code> (Mac) or <code>F12</code> (Windows), then click the Console tab.</li>
+        <li>Copy the script from <a href="https://github.com/a692570/substack-opml-export/blob/main/bookmarklet.js" target="_blank" rel="noopener">bookmarklet.js</a> and paste it in.</li>
+        <li>Press <code>Enter</code>. The file <code>substack-subscriptions.opml</code> downloads automatically.</li>
+      </ol>
+    </div>
+
+    <div class="footer">
+      Works in Chrome and Firefox. The bookmarklet requires your bookmarks bar to be visible (<code>Cmd+Shift+B</code>).<br />
+      Source on <a href="https://github.com/a692570/substack-opml-export" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </div>
+</body>
+</html>
