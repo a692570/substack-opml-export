@@ -1,7 +1,7 @@
 /**
  * Run in a signed-in tab at https://substack.com.
  * Only publication names and public feed URLs go into the OPML.
- Last verified working: December 2026
+ * Last verified working: December 2026
  */
 (async () => {
   // Optionally set this to the number of publications in Substack Settings.
