@@ -8,7 +8,7 @@ Export your Substack subscriptions as an OPML file so you can follow them in any
 
 Substack has a great reader, but your subscriptions should not be locked to one platform. OPML is the universal format RSS readers use to import subscription lists. This tool generates one for you from your Substack account in about 30 seconds.
 
-The older [SOPML bookmarklet](https://github.com/skogard/SOPML) stopped working when Substack changed their reader URL. This repo uses the correct endpoint as of April 2026.
+The older [SOPML bookmarklet](https://github.com/skogard/SOPML) stopped working when Substack changed their reader URL.
 
 ---
 
@@ -23,7 +23,7 @@ You do not need to install anything. The script runs directly in your browser.
 - **Firefox:** Press `Cmd + Option + K` on Mac, or `F12` on Windows. Click the **Console** tab.
 - **Safari:** Enable Developer Tools first (Safari menu > Preferences > Advanced > check "Show features for web developers"), then press `Cmd + Option + C`.
 
-**Step 3.** Copy the entire contents of [`bookmarklet.js`](bookmarklet.js) from this repo.
+**Step 3.** Review and copy the entire contents of [`bookmarklet.js`](bookmarklet.js). Optionally replace `null` in `const expectedCount = null` with the number of publications in [your subscriptions](https://substack.com/settings). This stops the export if the number of unique feeds differs.
 
 **Step 4.** Paste it into the console and press `Enter`.
 
@@ -43,7 +43,7 @@ If you prefer not to open the console every time:
 4. Go to [substack.com](https://substack.com) while logged in.
 5. Click the bookmarklet in your bookmarks bar. The OPML file downloads.
 
-The bookmarklet is a self-contained JavaScript snippet — it does not send your data anywhere. Everything runs locally in your browser tab.
+**Already installed an earlier version?** Drag the button to your bookmarks bar again to replace your saved copy. The bookmark contains the script itself.
 
 ---
 
@@ -73,19 +73,21 @@ OPML (Outline Processor Markup Language) is an XML format that stores a list of 
 
 ## How it works
 
-Substack exposes `/api/v1/subscriptions` to logged-in users. The response includes each publication's `name`, `subdomain`, and `custom_domain`. The RSS feed URL is:
+The script requests `/api/v1/subscriptions/all/v2` using your signed-in Substack session. It follows each `nextCursor`, keeps only subscription entries and removes duplicates across sections and pages. This is an internal Substack endpoint and its format can change.
 
-- If the publication uses a custom domain: `https://{custom_domain}/feed`
-- Otherwise: `https://{subdomain}.substack.com/feed`
-
-The script fetches this endpoint (from your already-logged-in browser session — no passwords or API keys required), builds the OPML XML, and triggers a file download.
+Your browser builds the OPML locally. Each entry contains the publication name, its public site URL and the corresponding `/feed` URL. The script only makes requests to `https://substack.com`. It does not transfer your login or paid access to your RSS reader.
 
 ---
 
 ## Troubleshooting
 
-**"Failed to fetch" or empty results**
-Make sure you are running the script from a tab that is already on `substack.com` and that you are logged in.
+**HTTP error or no subscriptions found**
+
+Open [substack.com](https://substack.com) in its own tab, check that you are signed in and try again. If the error persists, report the status code or error message. Keep your account data and network logs private.
+
+**Fewer feeds than expected**
+
+Check the subscription count printed in the console against your Substack settings. If you see the old `/api/v1/subscriptions` request without `/all/v2`, update your saved bookmark or copy the latest script.
 
 **No file downloaded**
 Some browsers block automatic downloads. Check for a download permission prompt in the address bar.
@@ -98,6 +100,8 @@ Open the `.opml` file in a text editor and verify it contains `<outline>` elemen
 ## Contributing
 
 If the API endpoint changes and this stops working, open an issue or pull request with the updated approach.
+
+Edit `bookmarklet.js` and run `node update-bookmarklet.js` to refresh the link in `index.html`. Run `node --test` with Node.js 18 or newer to check both versions against simulated responses. No account or package installation is needed for the tests.
 
 ---
 
