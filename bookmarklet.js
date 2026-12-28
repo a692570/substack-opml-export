@@ -4,18 +4,18 @@
  *
  * Run this in your browser console at substack.com while logged in.
  * The OPML file will download automatically.
- *
- * Last verified working: April 2026
  */
 
-fetch('/api/v1/subscriptions?tvOnly=false')
-  .then(r => r.json())
-  .then(d => {
+(async () => {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  try {
+    const r = await fetch('/api/v1/subscriptions?tvOnly=false');
+    if (!r.ok) throw new Error(r.status === 401 ? 'you are not signed in' : 'the request returned ' + r.status);
+    const d = await r.json();
     const feeds = d.publications.map(p => {
-      const base = p.custom_domain
-        ? `https://${p.custom_domain}`
-        : `https://${p.subdomain}.substack.com`;
-      return `    <outline type="rss" text="${p.name.replace(/"/g, '&quot;')}" title="${p.name.replace(/"/g, '&quot;')}" htmlUrl="${base}" xmlUrl="${base}/feed" />`;
+      const base = esc(p.custom_domain ? `https://${p.custom_domain}` : `https://${p.subdomain}.substack.com`);
+      const name = esc(p.name || p.subdomain);
+      return `    <outline type="rss" text="${name}" title="${name}" htmlUrl="${base}" xmlUrl="${base}/feed" />`;
     });
 
     const opml = [
@@ -36,9 +36,9 @@ fetch('/api/v1/subscriptions?tvOnly=false')
     a.click();
     document.body.removeChild(a);
 
-    console.log(`Downloaded OPML with ${d.publications.length} subscriptions.`);
-  })
-  .catch(err => {
-    console.error('Export failed:', err);
-    console.error('Make sure you are logged in at substack.com and run this script from that tab.');
-  });
+    console.log(`Downloaded OPML with ${feeds.length} subscriptions.`);
+  } catch (e) {
+    console.error('Export failed:', e);
+    alert('Substack export failed: ' + e.message + '. Run it on substack.com while signed in.');
+  }
+})();

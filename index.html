@@ -213,7 +213,7 @@
     <h1>Substack OPML Export</h1>
     <p class="subtitle">Export all your Substack subscriptions as an OPML file, ready to import into any RSS reader.</p>
 
-    <p class="step-label">Option 1 — Bookmarklet (easiest)</p>
+    <p class="step-label">Option 1: Bookmarklet (easiest)</p>
 
     <div class="bookmarklet-section">
       <div class="install-steps">
@@ -227,14 +227,14 @@
         </div>
         <div class="install-step">
           <span class="step-num">3</span>
-          <span>Go to <strong>substack.com</strong> while logged in, then click the bookmark — your OPML downloads</span>
+          <span>Go to <strong>substack.com</strong> while logged in, then click the bookmark. Your OPML downloads</span>
         </div>
       </div>
 
       <div class="drag-area">
-        <div class="mock-bar">📌 Bookmarks bar — drag here</div>
+        <div class="mock-bar">📌 Bookmarks bar, drag here</div>
         <div class="arrow-down">↓ drag up to the bar above</div>
-        <a class="bookmarklet-btn" href="javascript:fetch('%2Fapi%2Fv1%2Fsubscriptions%3FtvOnly%3Dfalse').then(r%3D%3Er.json()).then(d%3D%3E%7Bconst%20feeds%3Dd.publications.map(p%3D%3E%7Bconst%20base%3Dp.custom_domain%3F'https%3A%2F%2F'%2Bp.custom_domain%3A'https%3A%2F%2F'%2Bp.subdomain%2B'.substack.com'%3Breturn%20'%3Coutline%20type%3D%22rss%22%20text%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20title%3D%22'%2Bp.name.replace(%2F%22%2Fg%2C'%26quot%3B')%2B'%22%20htmlUrl%3D%22'%2Bbase%2B'%22%20xmlUrl%3D%22'%2Bbase%2B'%2Ffeed%22%20%2F%3E'%7D)%3Bconst%20opml%3D'%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Copml%20version%3D%222.0%22%3E%0A%3Cbody%3E%0A%3Coutline%20text%3D%22Substack%22%20title%3D%22Substack%22%3E%0A'%2Bfeeds.join('%0A')%2B'%0A%3C%2Foutline%3E%0A%3C%2Fbody%3E%0A%3C%2Fopml%3E'%3Bconst%20a%3Ddocument.createElement('a')%3Ba.href%3DURL.createObjectURL(new%20Blob(%5Bopml%5D%2C%7Btype%3A'application%2Fxml'%7D))%3Ba.download%3D'substack-subscriptions.opml'%3Bdocument.body.appendChild(a)%3Ba.click()%3Bdocument.body.removeChild(a)%3Bconsole.log('Downloaded%20OPML%20with%20'%2Bd.publications.length%2B'%20subscriptions.')%7D).catch(e%3D%3E%7Bconsole.error('Export%20failed.%20Make%20sure%20you%20are%20logged%20in%20at%20substack.com.'%2Ce)%7D)">Export Substack OPML</a>
+        <a class="bookmarklet-btn" href="javascript:(async%20()%20%3D%3E%20%7B%0A%20%20const%20esc%20%3D%20s%20%3D%3E%20String(s).replace(%2F%26%2Fg%2C%20'%26amp%3B').replace(%2F%3C%2Fg%2C%20'%26lt%3B').replace(%2F%22%2Fg%2C%20'%26quot%3B')%3B%0A%20%20try%20%7B%0A%20%20%20%20const%20r%20%3D%20await%20fetch('%2Fapi%2Fv1%2Fsubscriptions%3FtvOnly%3Dfalse')%3B%0A%20%20%20%20if%20(!r.ok)%20throw%20new%20Error(r.status%20%3D%3D%3D%20401%20%3F%20'you%20are%20not%20signed%20in'%20%3A%20'the%20request%20returned%20'%20%2B%20r.status)%3B%0A%20%20%20%20const%20d%20%3D%20await%20r.json()%3B%0A%20%20%20%20const%20feeds%20%3D%20d.publications.map(p%20%3D%3E%20%7B%0A%20%20%20%20%20%20const%20base%20%3D%20esc(p.custom_domain%20%3F%20%60https%3A%2F%2F%24%7Bp.custom_domain%7D%60%20%3A%20%60https%3A%2F%2F%24%7Bp.subdomain%7D.substack.com%60)%3B%0A%20%20%20%20%20%20const%20name%20%3D%20esc(p.name%20%7C%7C%20p.subdomain)%3B%0A%20%20%20%20%20%20return%20%60%20%20%20%20%3Coutline%20type%3D%22rss%22%20text%3D%22%24%7Bname%7D%22%20title%3D%22%24%7Bname%7D%22%20htmlUrl%3D%22%24%7Bbase%7D%22%20xmlUrl%3D%22%24%7Bbase%7D%2Ffeed%22%20%2F%3E%60%3B%0A%20%20%20%20%7D)%3B%0A%0A%20%20%20%20const%20opml%20%3D%20%5B%0A%20%20%20%20%20%20'%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E'%2C%0A%20%20%20%20%20%20'%3Copml%20version%3D%222.0%22%3E'%2C%0A%20%20%20%20%20%20'%3Cbody%3E'%2C%0A%20%20%20%20%20%20'%20%20%3Coutline%20text%3D%22Substack%22%20title%3D%22Substack%22%3E'%2C%0A%20%20%20%20%20%20...feeds%2C%0A%20%20%20%20%20%20'%20%20%3C%2Foutline%3E'%2C%0A%20%20%20%20%20%20'%3C%2Fbody%3E'%2C%0A%20%20%20%20%20%20'%3C%2Fopml%3E'%0A%20%20%20%20%5D.join('%5Cn')%3B%0A%0A%20%20%20%20const%20a%20%3D%20document.createElement('a')%3B%0A%20%20%20%20a.href%20%3D%20URL.createObjectURL(new%20Blob(%5Bopml%5D%2C%20%7B%20type%3A%20'application%2Fxml'%20%7D))%3B%0A%20%20%20%20a.download%20%3D%20'substack-subscriptions.opml'%3B%0A%20%20%20%20document.body.appendChild(a)%3B%0A%20%20%20%20a.click()%3B%0A%20%20%20%20document.body.removeChild(a)%3B%0A%0A%20%20%20%20console.log(%60Downloaded%20OPML%20with%20%24%7Bfeeds.length%7D%20subscriptions.%60)%3B%0A%20%20%7D%20catch%20(e)%20%7B%0A%20%20%20%20console.error('Export%20failed%3A'%2C%20e)%3B%0A%20%20%20%20alert('Substack%20export%20failed%3A%20'%20%2B%20e.message%20%2B%20'.%20Run%20it%20on%20substack.com%20while%20signed%20in.')%3B%0A%20%20%7D%0A%7D)()%3B">Export Substack OPML</a>
       </div>
 
       <p class="drag-hint">Can't drag? Right-click the button → <em>Copy link address</em> → create a new bookmark and paste the URL.</p>
@@ -243,7 +243,7 @@
     <div class="divider">or use the browser console</div>
 
     <div class="console-section">
-      <p class="step-label">Option 2 — Browser console</p>
+      <p class="step-label">Option 2: Browser console</p>
       <ol>
         <li>Go to <strong>substack.com</strong> and make sure you are logged in.</li>
         <li>Open the browser console: <code>Cmd+Option+J</code> (Mac) or <code>F12</code> (Windows), then click the Console tab.</li>
