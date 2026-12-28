@@ -8,7 +8,7 @@
  * Last verified working: April 2026
  */
 
-fetch('/api/v1/subscriptions')
+fetch('/api/v1/subscriptions?tvOnly=false')
   .then(r => r.json())
   .then(d => {
     const feeds = d.publications.map(p => {

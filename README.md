@@ -8,7 +8,7 @@ Export your Substack subscriptions as an OPML file so you can follow them in any
 
 Substack has a great reader, but your subscriptions should not be locked to one platform. OPML is the universal format RSS readers use to import subscription lists. This tool generates one for you from your Substack account in about 30 seconds.
 
-The older [SOPML bookmarklet](https://github.com/skogard/SOPML) stopped working when Substack changed their reader URL. This repo uses the correct endpoint as of April 2026.
+The older [SOPML bookmarklet](https://github.com/skogard/SOPML) stopped working when Substack changed their reader URL. This repo uses the correct endpoint as of December 2026.
 
 ---
 
@@ -73,7 +73,7 @@ OPML (Outline Processor Markup Language) is an XML format that stores a list of 
 
 ## How it works
 
-Substack exposes `/api/v1/subscriptions` to logged-in users. The response includes each publication's `name`, `subdomain`, and `custom_domain`. The RSS feed URL is:
+Substack exposes `/api/v1/subscriptions?tvOnly=false` to logged-in users. The response includes each publication's `name`, `subdomain`, and `custom_domain`. The RSS feed URL is:
 
 - If the publication uses a custom domain: `https://{custom_domain}/feed`
 - Otherwise: `https://{subdomain}.substack.com/feed`
